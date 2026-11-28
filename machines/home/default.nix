@@ -185,6 +185,22 @@
       services.nextcloud-client = {
         enable = true;
         startInBackground = true;
+        # Qt picks the GTK3 platform theme, whose file chooser aborts with
+        # "Settings schema 'org.gtk.Settings.FileChooser' is not installed"
+        # because GTK3's GSettings schemas are not in XDG_DATA_DIRS. This
+        # broke the folder picker (and crashed the client) when adding a
+        # folder sync.
+        package = pkgs.symlinkJoin {
+          name = "nextcloud-client-gtk3-schemas";
+          inherit (pkgs.nextcloud-client) meta;
+          paths = [ pkgs.nextcloud-client ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            rm $out/bin/nextcloud
+            makeWrapper ${pkgs.nextcloud-client}/bin/nextcloud $out/bin/nextcloud \
+              --prefix XDG_DATA_DIRS : ${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}
+          '';
+        };
       };
 
       xdg.configFile."autostart/solaar.desktop".text = ''
