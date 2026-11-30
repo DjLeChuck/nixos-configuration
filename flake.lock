@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795465447,
-        "narHash": "sha256-zEPSKzFLLp4pqWkEN3SceSnCxJquZNOQ7qV4cu0KymM=",
+        "lastModified": 1796068881,
+        "narHash": "sha256-IqEBohZlugKPyeFQpo00E46oV1vmnl3cJNKCOS66x1o=",
         "owner": "DjLeChuck",
         "repo": "claude-sync",
-        "rev": "76c3e84eb232c605ccd5d52f84d010c97999af28",
+        "rev": "675eebb41eebca349d740404ff0d31d29c8f0367",
         "type": "github"
       },
       "original": {
