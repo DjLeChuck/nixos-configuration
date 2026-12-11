@@ -158,11 +158,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792239923,
-        "narHash": "sha256-RjtSsJtFGthh35ACnoNSrH5ok5S67/sfOrIRofOKWiE=",
+        "lastModified": 1796998080,
+        "narHash": "sha256-gPz7p4msGTKvhXCffI7yun0ccJQx4WjYF5cexNO5EL8=",
         "owner": "DjLeChuck",
         "repo": "gnome-extensions-openvpn3-switcher",
-        "rev": "1494f58eee018d13afc073183cfbd6609b837f4b",
+        "rev": "0ab3d57552e00a38243b10b68fffb59caca22978",
         "type": "github"
       },
       "original": {
