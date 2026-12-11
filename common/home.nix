@@ -556,7 +556,7 @@ in
 
     shellAliases = {
       ll = "ls -alhs";
-      cc = "claude";
+      cc = "claude --permission-mode auto";
     };
 
     functions = {
