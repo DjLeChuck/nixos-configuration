@@ -492,6 +492,13 @@ in
   programs.fish = {
     enable = true;
 
+    # home.sessionPath is only applied when hm-session-vars is sourced, which is
+    # skipped if a surviving `systemd --user` manager leaks a stale
+    # __HM_SESS_VARS_SOURCED after logout/login. Add it here independently.
+    shellInit = ''
+      fish_add_path --global --append ${config.home.homeDirectory}/.local/bin
+    '';
+
     interactiveShellInit = pkgs.lib.mkMerge [
       (pkgs.lib.mkBefore ''
         # NIXOS_CONFIG_DIR must be set before any other interactiveShellInit
