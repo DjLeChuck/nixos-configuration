@@ -22,15 +22,12 @@
   custom.userPassword.user = "vdebona";
 
   # Graphical splash covering the LUKS unlock prompt (like Ubuntu), instead
-  # of it appearing mid-scroll in the kernel/systemd boot log. The legacy
-  # (non-systemd) initrd's LUKS prompt is a plain `read`, not wired to
-  # Plymouth - the systemd initrd routes it through systemd-ask-password,
-  # which Plymouth hooks into natively.
-  boot.initrd.systemd.enable = true;
+  # of it appearing mid-scroll in the kernel/systemd boot log. The systemd
+  # initrd (the only one since 26.11) routes the LUKS prompt through
+  # systemd-ask-password, which Plymouth hooks into natively.
   boot.plymouth.enable = true;
 
   boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
   boot.kernelParams = [
     "quiet"
     "udev.log_level=3"

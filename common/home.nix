@@ -123,8 +123,8 @@ in
       gimp
       gitflow
       glab
-      jetbrains.goland
-      jetbrains.phpstorm
+      goland
+      phpstorm
       jpegoptim
       jq
       k6
