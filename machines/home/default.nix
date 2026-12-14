@@ -111,7 +111,10 @@
       home.packages = with pkgs; [
         gamescope
         lutris
-        mumble
+        # speexdsp built against FFTW plans its FFTs with FFTW_PATIENT inside
+        # PipeWire's realtime thread, which exceeds RLIMIT_RTTIME and gets
+        # Mumble SIGKILLed on the first mic frame. Use the built-in FFT instead.
+        (mumble.override { speexdsp = speexdsp.override { withFftw3 = false; }; })
         solaar
         wineWow64Packages.stable
         winetricks
