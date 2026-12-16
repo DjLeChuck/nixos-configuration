@@ -564,6 +564,7 @@ in
     shellAliases = {
       ll = "ls -alhs";
       cc = "claude";
+      cch = "env CLAUDE_CONFIG_DIR=$HOME/.claude-home claude";
     };
 
     functions = {
